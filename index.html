@@ -6096,7 +6096,7 @@
         document.getElementById("world-exit").addEventListener("click",stopWorld);
         useButton.addEventListener("click",useNearby);
         document.addEventListener("keydown",(event)=>{
-          if(!active) return;
+          if(!active||!inView||event.target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) return;
           const key=event.key.toLowerCase();
           if(movementKeys.has(key)){event.preventDefault();held.add(key);}
           if(key==="e"&&!event.repeat){event.preventDefault();useNearby();}
