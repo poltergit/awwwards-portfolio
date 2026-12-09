@@ -95,7 +95,8 @@
         #load {
           display: none;
         }
-      </style></noscript
+      
+</style></noscript
     >
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1950,6 +1951,196 @@
         background: linear-gradient(90deg, var(--a), var(--b), var(--c));
         transform-origin: 0 50%;
       }
+          .expedition-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 28px;
+        padding: 12px 16px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--ink);
+        font: 500 14px var(--body);
+        text-decoration: none;
+        transition: border-color .2s ease, color .2s ease, transform .2s ease;
+      }
+      .expedition-cta:hover, .expedition-cta:focus-visible {
+        border-color: var(--a);
+        color: var(--a);
+        transform: translateY(-2px);
+      }
+      .expedition { padding-block: clamp(76px, 11vw, 150px); }
+      .expedition .lede { max-width: 720px; }
+      .expedition-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(260px, .75fr);
+        gap: 18px;
+        margin-top: 46px;
+        align-items: start;
+      }
+      .expedition-board, .expedition-mission {
+        border: 1px solid var(--line);
+        background: rgba(var(--pr), .56);
+      }
+      .expedition-board { padding: clamp(18px, 3vw, 30px); }
+      .expedition-board-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 20px;
+      }
+      .expedition-kicker, .expedition-hint, .expedition-project span {
+        color: var(--dim);
+        font: 11px var(--body);
+        letter-spacing: .11em;
+        text-transform: uppercase;
+      }
+      .expedition-hint { letter-spacing: .02em; text-transform: none; }
+      .expedition-board-head a, .expedition-detail-links a {
+        color: var(--soft);
+        font: 12px var(--body);
+        text-decoration-color: var(--line);
+        text-underline-offset: 4px;
+      }
+      .expedition-route {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 8px;
+        position: relative;
+      }
+      .expedition-stop, .expedition-project {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+        border: 1px solid var(--line);
+        background: rgba(255,255,255,.018);
+        color: var(--ink);
+        cursor: pointer;
+        min-width: 0;
+        transition: border-color .2s ease, background .2s ease, transform .2s ease;
+      }
+      .expedition-stop { min-height: 142px; padding: 12px 10px; }
+      .expedition-stop:hover, .expedition-project:hover,
+      .expedition-stop:focus-visible, .expedition-project:focus-visible {
+        border-color: var(--a);
+        background: rgba(143,132,255,.08);
+        transform: translateY(-3px);
+        outline: none;
+      }
+      .expedition-stop[aria-pressed="true"], .expedition-project[aria-pressed="true"] {
+        border-color: var(--c);
+        background: rgba(93,214,138,.07);
+      }
+      .stop-index { color: var(--dim); font: 10px var(--body); }
+      .stop-mark { color: var(--a); font: 25px var(--disp); line-height: 1.5; }
+      .expedition-stop strong, .expedition-project strong {
+        font: 600 14px var(--disp);
+      }
+      .expedition-stop small, .expedition-project small {
+        display: block;
+        margin-top: 5px;
+        color: var(--dim);
+        font: 11px/1.4 var(--body);
+      }
+      .expedition-project-head { margin: 32px 0 16px; }
+      .expedition-projects {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .expedition-project { min-height: 112px; padding: 12px 10px; }
+      .expedition-project span { font-size: 9px; }
+      .expedition-project strong { margin-top: 14px; }
+      .expedition-detail {
+        min-height: 164px;
+        margin-top: 16px;
+        padding: 20px;
+        border: 1px solid var(--line);
+        background: rgba(255,255,255,.025);
+      }
+      .expedition-detail h3 {
+        margin: 12px 0 8px;
+        color: var(--ink);
+        font: 600 clamp(20px, 2.5vw, 28px)/1.15 var(--disp);
+      }
+      .expedition-detail p {
+        max-width: 720px;
+        margin: 0;
+        color: var(--soft);
+        font: 14px/1.65 var(--body);
+      }
+      .expedition-detail-links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; }
+      .expedition-missions { display: grid; gap: 12px; }
+      .expedition-mission { padding: 22px; }
+      .expedition-mission h3 {
+        margin: 12px 0 6px;
+        color: var(--ink);
+        font: 600 22px/1.1 var(--disp);
+      }
+      .expedition-mission p, .expedition-reset {
+        margin: 0;
+        color: var(--dim);
+        font: 13px/1.55 var(--body);
+      }
+      .mission-progress {
+        height: 4px;
+        overflow: hidden;
+        margin: 18px 0 10px;
+        background: var(--line);
+      }
+      .mission-progress span {
+        display: block;
+        width: 0;
+        height: 100%;
+        background: linear-gradient(90deg, var(--a), var(--c));
+        transition: width .3s ease;
+      }
+      .mission-meta {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 6px;
+        color: var(--dim);
+        font: 11px var(--body);
+      }
+      .mission-badge { color: var(--dim); }
+      .mission-badge.is-earned { color: var(--c); }
+      .mission-reward {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 22px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+        color: var(--soft);
+        font: 500 13px var(--body);
+      }
+      .mission-reward span { color: var(--d); }
+      .expedition-contact { display: block; text-align: center; text-decoration: none; }
+      @media (max-width: 900px) {
+        .expedition-grid { grid-template-columns: 1fr; }
+        .expedition-missions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .expedition-reset, .expedition-contact { grid-column: 1 / -1; }
+      }
+      @media (max-width: 620px) {
+        .expedition-route { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .expedition-stop { min-height: 122px; }
+        .expedition-stop:last-child { grid-column: 1 / -1; }
+        .expedition-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .expedition-missions { grid-template-columns: 1fr; }
+        .expedition-reset, .expedition-contact { grid-column: auto; }
+        .expedition-board-head { align-items: flex-start; }
+        .expedition-project-head { margin-top: 26px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .expedition-cta, .expedition-stop, .expedition-project, .mission-progress span {
+          transition: none;
+        }
+      }
+
+    
     </style>
   </head>
   <body>
@@ -2004,6 +2195,7 @@
           beats the moment a thought in my head becomes something I can design,
           build and put online.
         </p>
+        <a class="expedition-cta" href="#expedition">Explore the portfolio map <span aria-hidden="true">↓</span></a>
       </header>
 
       <div class="mq" aria-hidden="true">
@@ -2432,6 +2624,92 @@
         </div>
       </section>
 
+
+      <section class="veil expedition" id="expedition" data-s="Expedition">
+        <div class="wrap">
+          <p class="lab">Portfolio expedition · optional route</p>
+          <h2 class="sec-h">Choose a path through the stack.</h2>
+          <p class="lede">
+            Follow a request from interface to infrastructure, or jump straight
+            into the projects. Every stop is open; the badges are just a guide.
+          </p>
+
+          <div class="expedition-grid">
+            <div class="expedition-board">
+              <div class="expedition-board-head">
+                <span class="expedition-kicker">01 / The request route</span>
+                <span class="expedition-hint">Choose any layer</span>
+              </div>
+              <div class="expedition-route" role="group" aria-label="Five layers of the stack">
+                <button class="expedition-stop" type="button" data-stop="interface" aria-pressed="false">
+                  <span class="stop-index">01</span><span class="stop-mark" aria-hidden="true">◉</span>
+                  <strong>Interface</strong><small>What people touch</small>
+                </button>
+                <button class="expedition-stop" type="button" data-stop="api" aria-pressed="false">
+                  <span class="stop-index">02</span><span class="stop-mark" aria-hidden="true">⌘</span>
+                  <strong>API</strong><small>Where rules live</small>
+                </button>
+                <button class="expedition-stop" type="button" data-stop="data" aria-pressed="false">
+                  <span class="stop-index">03</span><span class="stop-mark" aria-hidden="true">▤</span>
+                  <strong>Data</strong><small>How it remembers</small>
+                </button>
+                <button class="expedition-stop" type="button" data-stop="security" aria-pressed="false">
+                  <span class="stop-index">04</span><span class="stop-mark" aria-hidden="true">◇</span>
+                  <strong>Security</strong><small>Who can do what</small>
+                </button>
+                <button class="expedition-stop" type="button" data-stop="infra" aria-pressed="false">
+                  <span class="stop-index">05</span><span class="stop-mark" aria-hidden="true">↗</span>
+                  <strong>Infra</strong><small>Where it runs</small>
+                </button>
+              </div>
+
+              <div class="expedition-board-head expedition-project-head">
+                <span class="expedition-kicker">02 / Shipped worlds</span>
+                <a href="#projects">See all project details ↓</a>
+              </div>
+              <div class="expedition-projects" role="group" aria-label="Choose a project to inspect">
+                <button class="expedition-project" type="button" data-project="meowks" aria-pressed="false"><span>PROJECT 01</span><strong>Meowks Achieve</strong><small>Learning · Progression</small></button>
+                <button class="expedition-project" type="button" data-project="epigraph" aria-pressed="false"><span>PROJECT 02</span><strong>EpiGraph</strong><small>Graph data · Public health</small></button>
+                <button class="expedition-project" type="button" data-project="baylo" aria-pressed="false"><span>PROJECT 03</span><strong>Baylo</strong><small>Marketplace · Time bank</small></button>
+                <button class="expedition-project" type="button" data-project="kusy" aria-pressed="false"><span>PROJECT 04</span><strong>Kusy</strong><small>Commerce · Operations</small></button>
+              </div>
+
+              <div class="expedition-detail" id="expedition-detail" aria-live="polite" aria-atomic="true">
+                <span class="expedition-kicker">Map log</span>
+                <h3 id="expedition-detail-title">Pick a stop to begin.</h3>
+                <p id="expedition-detail-copy">Explore a layer to see the tools and decisions behind it, or open a project to see what shipped.</p>
+                <div class="expedition-detail-links" id="expedition-detail-links"></div>
+              </div>
+            </div>
+
+            <aside class="expedition-missions" aria-label="Optional missions">
+              <div class="expedition-mission">
+                <span class="expedition-kicker">MISSION 01</span>
+                <h3>Trace the request</h3>
+                <p>Visit all five stack layers to complete the route.</p>
+                <div class="mission-progress" role="progressbar" aria-label="Stack layers explored" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+                  <span id="stack-progress-fill"></span>
+                </div>
+                <div class="mission-meta"><span id="stack-progress-text">0 / 5 layers explored</span><span class="mission-badge" id="stack-badge">Badge locked</span></div>
+                <strong class="mission-reward">Stack Cartographer <span aria-hidden="true">✦</span></strong>
+              </div>
+              <div class="expedition-mission">
+                <span class="expedition-kicker">MISSION 02</span>
+                <h3>Scout a shipped build</h3>
+                <p>Inspect any project to earn a project scout badge.</p>
+                <div class="mission-progress" role="progressbar" aria-label="Projects inspected" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0">
+                  <span id="project-progress-fill"></span>
+                </div>
+                <div class="mission-meta"><span id="project-progress-text">0 / 1 project inspected</span><span class="mission-badge" id="project-badge">Badge locked</span></div>
+                <strong class="mission-reward">Project Scout <span aria-hidden="true">✦</span></strong>
+              </div>
+              <p class="expedition-reset">Progress lives in this visit only and resets when you leave or refresh.</p>
+              <a class="btn pri expedition-contact" href="#contact">Have a project in mind? Let’s talk</a>
+            </aside>
+          </div>
+        </div>
+      </section>
+
       <section id="projects" data-s="Work">
         <div class="top">
           <p class="lab" style="margin-bottom: 12px">
@@ -2445,7 +2723,7 @@
           </h2>
         </div>
         <div class="track" id="track">
-          <article class="pj" style="--k: var(--a)">
+          <article id="project-meowks" class="pj" style="--k: var(--a)">
             <img
               src="images/Meowks-Achieve.png"
               alt="Meowks Achieve project preview"
@@ -2481,7 +2759,7 @@
               >
             </div>
           </article>
-          <article class="pj" style="--k: var(--b)">
+          <article id="project-epigraph" class="pj" style="--k: var(--b)">
             <img
               src="images/EpiGraph.png"
               alt="EpiGraph project preview"
@@ -2512,7 +2790,7 @@
               >
             </div>
           </article>
-          <article class="pj" style="--k: var(--c)">
+          <article id="project-baylo" class="pj" style="--k: var(--c)">
             <img
               src="images/baylo.png"
               alt="Baylo project preview"
@@ -2543,7 +2821,7 @@
               >
             </div>
           </article>
-          <article class="pj" style="--k: var(--d)">
+          <article id="project-kusy" class="pj" style="--k: var(--d)">
             <img
               src="images/Kusy.png"
               alt="Kusy project preview"
@@ -5613,5 +5891,142 @@
         });
       })();
     </script>
+  
+    <script>
+      (() => {
+        const layers = {
+          interface: {
+            title: "Interface · what people touch",
+            copy: "Components, state, accessibility and motion turn product decisions into clear screens. The toolbox includes React, TypeScript, Tailwind, Figma and Three.js.",
+          },
+          api: {
+            title: "API · where the rules live",
+            copy: "Contracts, authentication, validation and useful errors connect the interface to the data. Michael builds with Node.js, Express and REST APIs.",
+          },
+          data: {
+            title: "Data · how a product remembers",
+            copy: "Relational, document, key-value and graph databases are chosen to fit the problem. PostgreSQL, MySQL, MongoDB, Redis, Supabase and Neo4j are in the toolkit.",
+          },
+          security: {
+            title: "Security · who can do what",
+            copy: "Validation, least privilege and Row Level Security shape the work from the start, backed by information assurance and packet-level analysis.",
+          },
+          infra: {
+            title: "Infrastructure · where it runs",
+            copy: "Git, GitHub and deployments on Vercel or Netlify carry the product into production, with environments that keep releases predictable.",
+          },
+        };
+        const projects = {
+          meowks: {
+            title: "Meowks Achieve",
+            copy: "A gamified student productivity and learning platform with study sessions, community, a virtual companion and RPG-style progression.",
+            href: "https://github.com/Aenzari/meowks-hub-project",
+            label: "View project on GitHub",
+            live: "https://meowks.vercel.app/",
+          },
+          epigraph: {
+            title: "EpiGraph",
+            copy: "A graph-powered exposure tracker that maps contacts and shared places to support disease tracing and response planning.",
+            href: "https://github.com/Aenzari/EpiGraph",
+            label: "View project on GitHub",
+          },
+          baylo: {
+            title: "Baylo",
+            copy: "A peer-to-peer skill-sharing marketplace where people exchange expertise with Time-Bank credits and AI semantic matchmaking.",
+            href: "https://github.com/Aenzari/baylo",
+            label: "View project on GitHub",
+          },
+          kusy: {
+            title: "Kusy",
+            copy: "A pre-order and kitchen operations platform for a Filipino home-cooked meal and mini-donut business.",
+            href: "https://github.com/Aenzari/Kusyna",
+            label: "View project on GitHub",
+            live: "https://kusyna.netlify.app/",
+          },
+        };
+        const visitedLayers = new Set();
+        let projectInspected = false;
+        const title = document.getElementById("expedition-detail-title");
+        const copy = document.getElementById("expedition-detail-copy");
+        const links = document.getElementById("expedition-detail-links");
+        const setDetail = (item, project) => {
+          title.textContent = item.title;
+          copy.textContent = item.copy;
+          links.replaceChildren();
+          if (project) {
+            const articleId = "project-" + project;
+            const article = document.getElementById(articleId);
+            if (article) {
+              const detailLink = document.createElement("a");
+              detailLink.href = "#" + articleId;
+              detailLink.textContent = "Read the full case study ↓";
+              links.append(detailLink);
+            }
+            if (item.live) {
+              const liveLink = document.createElement("a");
+              liveLink.href = item.live;
+              liveLink.target = "_blank";
+              liveLink.rel = "noopener";
+              liveLink.textContent = "Open live site ↗";
+              links.append(liveLink);
+            }
+            const codeLink = document.createElement("a");
+            codeLink.href = item.href;
+            codeLink.target = "_blank";
+            codeLink.rel = "noopener";
+            codeLink.textContent = item.label;
+            links.append(codeLink);
+          } else {
+            const stackLink = document.createElement("a");
+            stackLink.href = "#stack";
+            stackLink.textContent = "Open the full stack breakdown ↓";
+            links.append(stackLink);
+          }
+        };
+        const stackBar = document.querySelector('[aria-label="Stack layers explored"]');
+        const projectBar = document.querySelector('[aria-label="Projects inspected"]');
+        const updateMissions = () => {
+          const count = visitedLayers.size;
+          document.getElementById("stack-progress-text").textContent = count + " / 5 layers explored";
+          document.getElementById("stack-progress-fill").style.width = (count * 20) + "%";
+          stackBar.setAttribute("aria-valuenow", String(count));
+          if (count === 5) {
+            const badge = document.getElementById("stack-badge");
+            badge.textContent = "Badge earned";
+            badge.classList.add("is-earned");
+          }
+          document.getElementById("project-progress-text").textContent =
+            (projectInspected ? "1" : "0") + " / 1 project inspected";
+          document.getElementById("project-progress-fill").style.width = projectInspected ? "100%" : "0%";
+          projectBar.setAttribute("aria-valuenow", projectInspected ? "1" : "0");
+          if (projectInspected) {
+            const badge = document.getElementById("project-badge");
+            badge.textContent = "Badge earned";
+            badge.classList.add("is-earned");
+          }
+        };
+        document.querySelectorAll("[data-stop]").forEach((button) => {
+          button.addEventListener("click", () => {
+            const key = button.dataset.stop;
+            visitedLayers.add(key);
+            document.querySelectorAll("[data-stop]").forEach((stop) => stop.setAttribute("aria-pressed", String(stop === button)));
+            document.querySelectorAll("[data-project]").forEach((project) => project.setAttribute("aria-pressed", "false"));
+            setDetail(layers[key], false);
+            updateMissions();
+          });
+        });
+        document.querySelectorAll("[data-project]").forEach((button) => {
+          button.addEventListener("click", () => {
+            const key = button.dataset.project;
+            projectInspected = true;
+            document.querySelectorAll("[data-project]").forEach((project) => project.setAttribute("aria-pressed", String(project === button)));
+            document.querySelectorAll("[data-stop]").forEach((stop) => stop.setAttribute("aria-pressed", "false"));
+            setDetail(projects[key], key);
+            updateMissions();
+          });
+        });
+      })();
+    </script>
+
   </body>
 </html>
