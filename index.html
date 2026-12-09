@@ -1951,196 +1951,109 @@
         background: linear-gradient(90deg, var(--a), var(--b), var(--c));
         transform-origin: 0 50%;
       }
-          .expedition-cta {
-        display: inline-flex;
-        align-items: center;
-        gap: 12px;
-        margin-top: 28px;
-        padding: 12px 16px;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        color: var(--ink);
-        font: 500 14px var(--body);
-        text-decoration: none;
+      .world-cta {
+        display: inline-flex; align-items: center; gap: 12px; margin-top: 28px;
+        padding: 12px 16px; border: 1px solid var(--line); border-radius: 999px;
+        color: var(--ink); font: 500 14px var(--body); text-decoration: none;
         transition: border-color .2s ease, color .2s ease, transform .2s ease;
       }
-      .expedition-cta:hover, .expedition-cta:focus-visible {
-        border-color: var(--a);
-        color: var(--a);
-        transform: translateY(-2px);
+      .world-cta:hover, .world-cta:focus-visible { border-color: var(--a); color: var(--a); transform: translateY(-2px); }
+      .world { padding-block: clamp(76px, 11vw, 150px); }
+      .world .lede { max-width: 760px; }
+      .world-shell {
+        position: relative; height: min(760px, 78vh); min-height: 540px; margin-top: 38px;
+        overflow: hidden; border: 1px solid var(--line); background: #111722;
+        isolation: isolate; box-shadow: 0 24px 80px rgba(0,0,0,.28);
       }
-      .expedition { padding-block: clamp(76px, 11vw, 150px); }
-      .expedition .lede { max-width: 720px; }
-      .expedition-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1.55fr) minmax(260px, .75fr);
-        gap: 18px;
-        margin-top: 46px;
-        align-items: start;
+      #world-canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+      .world-topbar {
+        position: absolute; z-index: 2; top: 16px; left: 18px; right: 18px;
+        display: flex; justify-content: space-between; gap: 12px; pointer-events: none;
+        color: rgba(239,237,232,.7); font: 10px var(--body); letter-spacing: .16em;
       }
-      .expedition-board, .expedition-mission {
-        border: 1px solid var(--line);
-        background: rgba(var(--pr), .56);
+      .world-intro {
+        position: absolute; z-index: 3; inset: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; padding: 28px; text-align: center;
+        background: linear-gradient(180deg, rgba(12,16,24,.16), rgba(12,16,24,.76));
       }
-      .expedition-board { padding: clamp(18px, 3vw, 30px); }
-      .expedition-board-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 14px;
-        margin-bottom: 20px;
+      .world-intro[hidden] { display: none; }
+      .world-eyebrow { color: var(--e); font: 10px var(--body); letter-spacing: .16em; }
+      .world-intro h3 { margin: 13px 0 8px; color: var(--ink); font: 600 clamp(30px,5vw,54px)/1 var(--disp); }
+      .world-intro p { max-width: 540px; margin: 0 0 22px; color: var(--soft); font: 15px/1.6 var(--body); }
+      .world-intro small { margin-top: 15px; color: rgba(239,237,232,.66); font: 11px/1.5 var(--body); }
+      .world-intro kbd { padding: 2px 6px; border: 1px solid rgba(255,255,255,.3); border-radius: 4px; font: inherit; }
+      .world-prompt {
+        position: absolute; z-index: 3; top: 52px; left: 50%; transform: translateX(-50%);
+        max-width: calc(100% - 24px); margin: 0; padding: 9px 13px;
+        border: 1px solid rgba(79,212,255,.5); background: rgba(10,18,27,.86);
+        color: #e9fbff; font: 12px var(--body); text-align: center;
       }
-      .expedition-kicker, .expedition-hint, .expedition-project span {
-        color: var(--dim);
-        font: 11px var(--body);
-        letter-spacing: .11em;
-        text-transform: uppercase;
+      .world-prompt:empty { display: none; }
+      .world-info {
+        display: none; position: absolute; z-index: 3; right: 18px; bottom: 100px;
+        width: min(360px, calc(100% - 36px)); padding: 20px;
+        border: 1px solid rgba(79,212,255,.56); background: rgba(12,18,28,.92);
+        box-shadow: 0 12px 44px rgba(0,0,0,.35); backdrop-filter: blur(16px);
       }
-      .expedition-hint { letter-spacing: .02em; text-transform: none; }
-      .expedition-board-head a, .expedition-detail-links a {
-        color: var(--soft);
-        font: 12px var(--body);
-        text-decoration-color: var(--line);
-        text-underline-offset: 4px;
+      .world-info.is-open { display: block; }
+      .world-info h3 { margin: 10px 0 7px; color: var(--ink); font: 600 24px/1.1 var(--disp); }
+      .world-info p { margin: 0; color: var(--soft); font: 13px/1.6 var(--body); }
+      .world-info-links { display: flex; flex-wrap: wrap; gap: 12px 16px; margin-top: 15px; }
+      .world-info-links a { color: var(--e); font: 12px var(--body); text-underline-offset: 4px; }
+      .world-controls {
+        display: none; position: absolute; z-index: 3; left: 18px; right: 18px; bottom: 16px;
+        align-items: end; justify-content: space-between; pointer-events: none;
       }
-      .expedition-route {
-        display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 8px;
-        position: relative;
+      .world-controls.is-active { display: flex; }
+      .world-pad, .world-actions { pointer-events: auto; }
+      .world-pad { display: grid; grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(2, 42px); gap: 5px; }
+      .world-pad button {
+        border: 1px solid rgba(255,255,255,.24); background: rgba(12,18,28,.8);
+        color: var(--ink); font: 18px var(--body); touch-action: none;
       }
-      .expedition-stop, .expedition-project {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        text-align: left;
-        border: 1px solid var(--line);
-        background: rgba(255,255,255,.018);
-        color: var(--ink);
-        cursor: pointer;
-        min-width: 0;
-        transition: border-color .2s ease, background .2s ease, transform .2s ease;
+      .world-pad button:nth-child(1) { grid-column: 2; }
+      .world-pad button:nth-child(2) { grid-column: 1; grid-row: 2; }
+      .world-pad button:nth-child(3) { grid-column: 2; grid-row: 2; }
+      .world-pad button:nth-child(4) { grid-column: 3; grid-row: 2; }
+      .world-actions { display: flex; flex-direction: column; align-items: end; gap: 7px; }
+      .world-use, .world-exit {
+        padding: 10px 13px; border: 1px solid rgba(255,255,255,.24);
+        background: rgba(12,18,28,.84); color: var(--ink); font: 12px var(--body);
       }
-      .expedition-stop { min-height: 142px; padding: 12px 10px; }
-      .expedition-stop:hover, .expedition-project:hover,
-      .expedition-stop:focus-visible, .expedition-project:focus-visible {
-        border-color: var(--a);
-        background: rgba(143,132,255,.08);
-        transform: translateY(-3px);
-        outline: none;
+      .world-use:not(:disabled) { border-color: var(--e); color: var(--e); cursor: pointer; }
+      .world-use:disabled { opacity: .5; }
+      .world-exit { color: rgba(239,237,232,.72); cursor: pointer; }
+      .world-help { margin: 12px 0 32px; color: var(--dim); font: 12px/1.5 var(--body); }
+      .world-directory {
+        display: grid; grid-template-columns: minmax(180px,.65fr) 1.35fr; gap: 20px;
+        padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
       }
-      .expedition-stop[aria-pressed="true"], .expedition-project[aria-pressed="true"] {
-        border-color: var(--c);
-        background: rgba(93,214,138,.07);
+      .world-directory p { margin: 7px 0 0; color: var(--dim); font: 13px/1.5 var(--body); }
+      .world-directory-links { display: flex; flex-wrap: wrap; align-content: center; gap: 8px; }
+      .world-directory-links button {
+        padding: 9px 12px; border: 1px solid var(--line); background: transparent;
+        color: var(--soft); font: 12px var(--body); cursor: pointer;
       }
-      .stop-index { color: var(--dim); font: 10px var(--body); }
-      .stop-mark { color: var(--a); font: 25px var(--disp); line-height: 1.5; }
-      .expedition-stop strong, .expedition-project strong {
-        font: 600 14px var(--disp);
+      .world-directory-links a {
+        padding: 9px 12px; border: 1px solid var(--line); background: transparent;
+        color: var(--soft); font: 12px var(--body); text-decoration: none;
       }
-      .expedition-stop small, .expedition-project small {
-        display: block;
-        margin-top: 5px;
-        color: var(--dim);
-        font: 11px/1.4 var(--body);
+      .world-directory-links a:hover, .world-directory-links a:focus-visible,
+      .world-directory-links button:hover, .world-directory-links button:focus-visible {
+        border-color: var(--a); color: var(--ink); outline: none;
       }
-      .expedition-project-head { margin: 32px 0 16px; }
-      .expedition-projects {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 8px;
-      }
-      .expedition-project { min-height: 112px; padding: 12px 10px; }
-      .expedition-project span { font-size: 9px; }
-      .expedition-project strong { margin-top: 14px; }
-      .expedition-detail {
-        min-height: 164px;
-        margin-top: 16px;
-        padding: 20px;
-        border: 1px solid var(--line);
-        background: rgba(255,255,255,.025);
-      }
-      .expedition-detail h3 {
-        margin: 12px 0 8px;
-        color: var(--ink);
-        font: 600 clamp(20px, 2.5vw, 28px)/1.15 var(--disp);
-      }
-      .expedition-detail p {
-        max-width: 720px;
-        margin: 0;
-        color: var(--soft);
-        font: 14px/1.65 var(--body);
-      }
-      .expedition-detail-links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; }
-      .expedition-missions { display: grid; gap: 12px; }
-      .expedition-mission { padding: 22px; }
-      .expedition-mission h3 {
-        margin: 12px 0 6px;
-        color: var(--ink);
-        font: 600 22px/1.1 var(--disp);
-      }
-      .expedition-mission p, .expedition-reset {
-        margin: 0;
-        color: var(--dim);
-        font: 13px/1.55 var(--body);
-      }
-      .mission-progress {
-        height: 4px;
-        overflow: hidden;
-        margin: 18px 0 10px;
-        background: var(--line);
-      }
-      .mission-progress span {
-        display: block;
-        width: 0;
-        height: 100%;
-        background: linear-gradient(90deg, var(--a), var(--c));
-        transition: width .3s ease;
-      }
-      .mission-meta {
-        display: flex;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 6px;
-        color: var(--dim);
-        font: 11px var(--body);
-      }
-      .mission-badge { color: var(--dim); }
-      .mission-badge.is-earned { color: var(--c); }
-      .mission-reward {
-        display: flex;
-        justify-content: space-between;
-        margin-top: 22px;
-        padding-top: 14px;
-        border-top: 1px solid var(--line);
-        color: var(--soft);
-        font: 500 13px var(--body);
-      }
-      .mission-reward span { color: var(--d); }
-      .expedition-contact { display: block; text-align: center; text-decoration: none; }
-      @media (max-width: 900px) {
-        .expedition-grid { grid-template-columns: 1fr; }
-        .expedition-missions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .expedition-reset, .expedition-contact { grid-column: 1 / -1; }
-      }
-      @media (max-width: 620px) {
-        .expedition-route { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .expedition-stop { min-height: 122px; }
-        .expedition-stop:last-child { grid-column: 1 / -1; }
-        .expedition-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .expedition-missions { grid-template-columns: 1fr; }
-        .expedition-reset, .expedition-contact { grid-column: auto; }
-        .expedition-board-head { align-items: flex-start; }
-        .expedition-project-head { margin-top: 26px; }
+      @media (max-width: 650px) {
+        .world-shell { height: 70vh; min-height: 520px; }
+        .world-info { bottom: 158px; right: 12px; width: calc(100% - 24px); padding: 15px; }
+        .world-controls { left: 12px; right: 12px; bottom: 12px; }
+        .world-pad { grid-template-columns: repeat(3, 40px); grid-template-rows: repeat(2, 38px); }
+        .world-use, .world-exit { padding: 9px 10px; }
+        .world-directory { grid-template-columns: 1fr; gap: 14px; }
       }
       @media (prefers-reduced-motion: reduce) {
-        .expedition-cta, .expedition-stop, .expedition-project, .mission-progress span {
-          transition: none;
-        }
+        .world-cta { transition: none; }
       }
 
-    
     </style>
   </head>
   <body>
@@ -2195,7 +2108,7 @@
           beats the moment a thought in my head becomes something I can design,
           build and put online.
         </p>
-        <a class="expedition-cta" href="#expedition">Explore the portfolio map <span aria-hidden="true">↓</span></a>
+        <a class="world-cta" href="#world">Enter the portfolio world <span aria-hidden="true">↘</span></a>
       </header>
 
       <div class="mq" aria-hidden="true">
@@ -2625,87 +2538,48 @@
       </section>
 
 
-      <section class="veil expedition" id="expedition" data-s="Expedition">
+      <section class="veil world" id="world" data-s="World">
         <div class="wrap">
-          <p class="lab">Portfolio expedition · optional route</p>
-          <h2 class="sec-h">Choose a path through the stack.</h2>
+          <p class="lab">Free-roam portfolio · 3D world</p>
+          <h2 class="sec-h">Walk through the work.</h2>
           <p class="lede">
-            Follow a request from interface to infrastructure, or jump straight
-            into the projects. Every stop is open; the badges are just a guide.
+            Explore a small world built around the full stack. Visit holographic
+            terminals, step into project pavilions, and inspect the work at your own pace.
           </p>
-
-          <div class="expedition-grid">
-            <div class="expedition-board">
-              <div class="expedition-board-head">
-                <span class="expedition-kicker">01 / The request route</span>
-                <span class="expedition-hint">Choose any layer</span>
+          <div class="world-shell" id="world-shell">
+            <canvas id="world-canvas" aria-label="Three-dimensional portfolio world. Use WASD or arrow keys to walk, and E to inspect a nearby display."></canvas>
+            <div class="world-topbar" aria-hidden="true"><span>MICHAEL’S WORLD</span><span id="world-location">SPAWN POINT</span></div>
+            <div class="world-intro" id="world-intro">
+              <span class="world-eyebrow">LOW-POLY WALKABOUT</span>
+              <h3>Welcome to the workbench.</h3>
+              <p>Walk between the stack, shipped projects, profile and contact. Get close to a display, then press <kbd>E</kbd> or choose <b>Inspect</b>.</p>
+              <button class="btn pri" id="world-enter" type="button">Enter the world</button>
+              <small>WASD / arrow keys to move · E to inspect · click the on-screen controls on mobile</small>
+            </div>
+            <p class="world-prompt" id="world-prompt" aria-live="polite"></p>
+            <div class="world-info" id="world-info" role="region" aria-label="Portfolio display" aria-live="polite" aria-atomic="true">
+              <span class="world-eyebrow" id="world-info-kicker">HOLOGRAPHIC DISPLAY</span>
+              <h3 id="world-info-title">Explore a display</h3>
+              <p id="world-info-copy"></p>
+              <div class="world-info-links" id="world-info-links"></div>
+            </div>
+            <div class="world-controls" id="world-controls" aria-label="World controls">
+              <div class="world-pad" aria-label="Movement">
+                <button type="button" data-dir="up" aria-label="Move forward">↑</button>
+                <button type="button" data-dir="left" aria-label="Move left">←</button>
+                <button type="button" data-dir="down" aria-label="Move backward">↓</button>
+                <button type="button" data-dir="right" aria-label="Move right">→</button>
               </div>
-              <div class="expedition-route" role="group" aria-label="Five layers of the stack">
-                <button class="expedition-stop" type="button" data-stop="interface" aria-pressed="false">
-                  <span class="stop-index">01</span><span class="stop-mark" aria-hidden="true">◉</span>
-                  <strong>Interface</strong><small>What people touch</small>
-                </button>
-                <button class="expedition-stop" type="button" data-stop="api" aria-pressed="false">
-                  <span class="stop-index">02</span><span class="stop-mark" aria-hidden="true">⌘</span>
-                  <strong>API</strong><small>Where rules live</small>
-                </button>
-                <button class="expedition-stop" type="button" data-stop="data" aria-pressed="false">
-                  <span class="stop-index">03</span><span class="stop-mark" aria-hidden="true">▤</span>
-                  <strong>Data</strong><small>How it remembers</small>
-                </button>
-                <button class="expedition-stop" type="button" data-stop="security" aria-pressed="false">
-                  <span class="stop-index">04</span><span class="stop-mark" aria-hidden="true">◇</span>
-                  <strong>Security</strong><small>Who can do what</small>
-                </button>
-                <button class="expedition-stop" type="button" data-stop="infra" aria-pressed="false">
-                  <span class="stop-index">05</span><span class="stop-mark" aria-hidden="true">↗</span>
-                  <strong>Infra</strong><small>Where it runs</small>
-                </button>
-              </div>
-
-              <div class="expedition-board-head expedition-project-head">
-                <span class="expedition-kicker">02 / Shipped worlds</span>
-                <a href="#projects">See all project details ↓</a>
-              </div>
-              <div class="expedition-projects" role="group" aria-label="Choose a project to inspect">
-                <button class="expedition-project" type="button" data-project="meowks" aria-pressed="false"><span>PROJECT 01</span><strong>Meowks Achieve</strong><small>Learning · Progression</small></button>
-                <button class="expedition-project" type="button" data-project="epigraph" aria-pressed="false"><span>PROJECT 02</span><strong>EpiGraph</strong><small>Graph data · Public health</small></button>
-                <button class="expedition-project" type="button" data-project="baylo" aria-pressed="false"><span>PROJECT 03</span><strong>Baylo</strong><small>Marketplace · Time bank</small></button>
-                <button class="expedition-project" type="button" data-project="kusy" aria-pressed="false"><span>PROJECT 04</span><strong>Kusy</strong><small>Commerce · Operations</small></button>
-              </div>
-
-              <div class="expedition-detail" id="expedition-detail" aria-live="polite" aria-atomic="true">
-                <span class="expedition-kicker">Map log</span>
-                <h3 id="expedition-detail-title">Pick a stop to begin.</h3>
-                <p id="expedition-detail-copy">Explore a layer to see the tools and decisions behind it, or open a project to see what shipped.</p>
-                <div class="expedition-detail-links" id="expedition-detail-links"></div>
+              <div class="world-actions">
+                <button class="world-use" id="world-use" type="button" disabled>Inspect · E</button>
+                <button class="world-exit" id="world-exit" type="button">Exit walk mode</button>
               </div>
             </div>
-
-            <aside class="expedition-missions" aria-label="Optional missions">
-              <div class="expedition-mission">
-                <span class="expedition-kicker">MISSION 01</span>
-                <h3>Trace the request</h3>
-                <p>Visit all five stack layers to complete the route.</p>
-                <div class="mission-progress" role="progressbar" aria-label="Stack layers explored" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
-                  <span id="stack-progress-fill"></span>
-                </div>
-                <div class="mission-meta"><span id="stack-progress-text">0 / 5 layers explored</span><span class="mission-badge" id="stack-badge" aria-live="polite">Badge locked</span></div>
-                <strong class="mission-reward">Stack Cartographer <span aria-hidden="true">✦</span></strong>
-              </div>
-              <div class="expedition-mission">
-                <span class="expedition-kicker">MISSION 02</span>
-                <h3>Scout a shipped build</h3>
-                <p>Inspect any project to earn a project scout badge.</p>
-                <div class="mission-progress" role="progressbar" aria-label="Projects inspected" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0">
-                  <span id="project-progress-fill"></span>
-                </div>
-                <div class="mission-meta"><span id="project-progress-text">0 / 1 project inspected</span><span class="mission-badge" id="project-badge" aria-live="polite">Badge locked</span></div>
-                <strong class="mission-reward">Project Scout <span aria-hidden="true">✦</span></strong>
-              </div>
-              <p class="expedition-reset">Progress lives in this visit only and resets when you leave or refresh.</p>
-              <a class="btn pri expedition-contact" href="#contact">Have a project in mind? Let’s talk</a>
-            </aside>
+          </div>
+          <p class="world-help" id="world-help" aria-live="polite">Keyboard: WASD or arrows to walk, E to inspect, Esc to hide a display.</p>
+          <div class="world-directory">
+            <div><span class="world-eyebrow">DIRECT ACCESS</span><p>Prefer to skip the walk? Open any portfolio stop here.</p></div>
+            <div class="world-directory-links" id="world-directory-links"></div>
           </div>
         </div>
       </section>
@@ -5894,136 +5768,366 @@
   
     <script>
       (() => {
-        const layers = {
-          interface: {
-            title: "Interface · what people touch",
-            copy: "Components, state, accessibility and motion turn product decisions into clear screens. The toolbox includes React, TypeScript, Tailwind, Figma and Three.js.",
-          },
-          api: {
-            title: "API · where the rules live",
-            copy: "Contracts, authentication, validation and useful errors connect the interface to the data. Michael builds with Node.js, Express and REST APIs.",
-          },
-          data: {
-            title: "Data · how a product remembers",
-            copy: "Relational, document, key-value and graph databases are chosen to fit the problem. PostgreSQL, MySQL, MongoDB, Redis, Supabase and Neo4j are in the toolkit.",
-          },
-          security: {
-            title: "Security · who can do what",
-            copy: "Validation, least privilege and Row Level Security shape the work from the start, backed by information assurance and packet-level analysis.",
-          },
-          infra: {
-            title: "Infrastructure · where it runs",
-            copy: "Git, GitHub and deployments on Vercel or Netlify carry the product into production, with environments that keep releases predictable.",
-          },
-        };
-        const projects = {
-          meowks: {
-            title: "Meowks Achieve",
-            copy: "A gamified student productivity and learning platform with study sessions, community, a virtual companion and RPG-style progression.",
-            href: "https://github.com/Aenzari/meowks-hub-project",
-            label: "View project on GitHub",
-            live: "https://meowks.vercel.app/",
-          },
-          epigraph: {
-            title: "EpiGraph",
-            copy: "A graph-powered exposure tracker that maps contacts and shared places to support disease tracing and response planning.",
-            href: "https://github.com/Aenzari/EpiGraph",
-            label: "View project on GitHub",
-          },
-          baylo: {
-            title: "Baylo",
-            copy: "A peer-to-peer skill-sharing marketplace where people exchange expertise with Time-Bank credits and AI semantic matchmaking.",
-            href: "https://github.com/Aenzari/baylo",
-            label: "View project on GitHub",
-          },
-          kusy: {
-            title: "Kusy",
-            copy: "A pre-order and kitchen operations platform for a Filipino home-cooked meal and mini-donut business.",
-            href: "https://github.com/Aenzari/Kusyna",
-            label: "View project on GitHub",
-            live: "https://kusyna.netlify.app/",
-          },
-        };
-        const visitedLayers = new Set();
-        let projectInspected = false;
-        const title = document.getElementById("expedition-detail-title");
-        const copy = document.getElementById("expedition-detail-copy");
-        const links = document.getElementById("expedition-detail-links");
-        const setDetail = (item, project) => {
-          title.textContent = item.title;
-          copy.textContent = item.copy;
-          links.replaceChildren();
-          if (project) {
-            const articleId = "project-" + project;
-            const article = document.getElementById(articleId);
-            if (article) {
-              const detailLink = document.createElement("a");
-              detailLink.href = "#" + articleId;
-              detailLink.textContent = "Read the full case study ↓";
-              links.append(detailLink);
-            }
-            if (item.live) {
-              const liveLink = document.createElement("a");
-              liveLink.href = item.live;
-              liveLink.target = "_blank";
-              liveLink.rel = "noopener";
-              liveLink.textContent = "Open live site ↗";
-              links.append(liveLink);
-            }
-            const codeLink = document.createElement("a");
-            codeLink.href = item.href;
-            codeLink.target = "_blank";
-            codeLink.rel = "noopener";
-            codeLink.textContent = item.label;
-            links.append(codeLink);
-          } else {
-            const stackLink = document.createElement("a");
-            stackLink.href = "#stack";
-            stackLink.textContent = "Open the full stack breakdown ↓";
-            links.append(stackLink);
-          }
-        };
-        const stackBar = document.querySelector('[aria-label="Stack layers explored"]');
-        const projectBar = document.querySelector('[aria-label="Projects inspected"]');
-        const updateMissions = () => {
-          const count = visitedLayers.size;
-          document.getElementById("stack-progress-text").textContent = count + " / 5 layers explored";
-          document.getElementById("stack-progress-fill").style.width = (count * 20) + "%";
-          stackBar.setAttribute("aria-valuenow", String(count));
-          if (count === 5) {
-            const badge = document.getElementById("stack-badge");
-            badge.textContent = "Badge earned";
-            badge.classList.add("is-earned");
-          }
-          document.getElementById("project-progress-text").textContent =
-            (projectInspected ? "1" : "0") + " / 1 project inspected";
-          document.getElementById("project-progress-fill").style.width = projectInspected ? "100%" : "0%";
-          projectBar.setAttribute("aria-valuenow", projectInspected ? "1" : "0");
-          if (projectInspected) {
-            const badge = document.getElementById("project-badge");
-            badge.textContent = "Badge earned";
-            badge.classList.add("is-earned");
-          }
-        };
-        document.querySelectorAll("[data-stop]").forEach((button) => {
-          button.addEventListener("click", () => {
-            const key = button.dataset.stop;
-            visitedLayers.add(key);
-            document.querySelectorAll("[data-stop]").forEach((stop) => stop.setAttribute("aria-pressed", String(stop === button)));
-            document.querySelectorAll("[data-project]").forEach((project) => project.setAttribute("aria-pressed", "false"));
-            setDetail(layers[key], false);
-            updateMissions();
-          });
+        const canvas = document.getElementById("world-canvas");
+        const shell = document.getElementById("world-shell");
+        const intro = document.getElementById("world-intro");
+        const prompt = document.getElementById("world-prompt");
+        const useButton = document.getElementById("world-use");
+        const infoPanel = document.getElementById("world-info");
+        const infoTitle = document.getElementById("world-info-title");
+        const infoCopy = document.getElementById("world-info-copy");
+        const infoKicker = document.getElementById("world-info-kicker");
+        const infoLinks = document.getElementById("world-info-links");
+        const help = document.getElementById("world-help");
+        const locationLabel = document.getElementById("world-location");
+
+        const stops = [
+          { id:"profile", title:"Profile", kind:"stone", x:0, z:0, color:0x8f84ff,
+            copy:"Meet Michael Angelou C. Quinit: full stack web developer and fourth-year IT student specializing in Database Systems at MSU–IIT. Independent since 2022, open to remote work.",
+            links:[["Read the profile ↓","#profile"]] },
+          { id:"interface", title:"Interface", kind:"holo", x:-11, z:-7, color:0x8f84ff,
+            copy:"Components, state, accessibility and motion turn product decisions into clear screens. React, TypeScript, Tailwind, Figma and Three.js are in the toolbox.",
+            links:[["Explore the stack ↓","#stack"],["Open the toolbox ↓","#toolbox"]] },
+          { id:"api", title:"API", kind:"holo", x:0, z:-13, color:0xff5a2c,
+            copy:"Contracts, authentication, validation and errors connect the interface to the data. The work spans Node.js, Express and REST APIs.",
+            links:[["Explore the stack ↓","#stack"]] },
+          { id:"data", title:"Data", kind:"wood", x:11, z:-7, color:0x5dd68a,
+            copy:"Relational, document, key-value and graph databases are picked to fit the problem. PostgreSQL, MySQL, MongoDB, Redis, Supabase and Neo4j are part of the toolkit.",
+            links:[["Explore the stack ↓","#stack"],["Open the toolbox ↓","#toolbox"]] },
+          { id:"security", title:"Security", kind:"stone", x:-11, z:7, color:0xf2d14b,
+            copy:"Validation, least privilege and Row Level Security shape the work from the start, supported by information assurance and packet-level analysis.",
+            links:[["Explore the stack ↓","#stack"]] },
+          { id:"infra", title:"Infrastructure", kind:"stone", x:11, z:7, color:0x4fd4ff,
+            copy:"Git, GitHub and deployments on Vercel or Netlify carry the product into production, with environments that keep releases predictable.",
+            links:[["Explore the stack ↓","#stack"]] },
+          { id:"meowks", title:"Meowks Achieve", kind:"wood", x:-20, z:-16, color:0xff5a2c,
+            copy:"A gamified student productivity and learning platform with study sessions, community, a virtual companion and RPG-style progression.",
+            links:[["Read the project ↓","#project-meowks"],["Open live site ↗","https://meowks.vercel.app/"],["GitHub ↗","https://github.com/Aenzari/meowks-hub-project"]] },
+          { id:"epigraph", title:"EpiGraph", kind:"stone", x:20, z:-16, color:0x8f84ff,
+            copy:"A graph-powered exposure tracker that maps contacts and shared places to support disease tracing and response planning.",
+            links:[["Read the project ↓","#project-epigraph"],["GitHub ↗","https://github.com/Aenzari/EpiGraph"]] },
+          { id:"baylo", title:"Baylo", kind:"holo", x:-20, z:16, color:0x5dd68a,
+            copy:"A peer-to-peer skill-sharing marketplace where people exchange expertise with Time-Bank credits and AI semantic matchmaking.",
+            links:[["Read the project ↓","#project-baylo"],["GitHub ↗","https://github.com/Aenzari/baylo"]] },
+          { id:"kusy", title:"Kusy", kind:"wood", x:20, z:16, color:0xf2d14b,
+            copy:"A pre-order and kitchen operations platform for a Filipino home-cooked meal and mini-donut business.",
+            links:[["Read the project ↓","#project-kusy"],["Open live site ↗","https://kusyna.netlify.app/"],["GitHub ↗","https://github.com/Aenzari/Kusyna"]] },
+          { id:"contact", title:"Contact", kind:"holo", x:0, z:23, color:0x4fd4ff,
+            copy:"Have a messy idea? Let’s structure it. Michael is open to remote work and flexible around his classes in Iligan City, Philippines.",
+            links:[["Get in touch ↓","#contact"]] },
+        ];
+
+        const directory = document.getElementById("world-directory-links");
+        stops.forEach((stop) => {
+          const link = document.createElement("a");
+          link.className = "world-directory-link";
+          link.href = stop.links[0][1];
+          link.textContent = stop.title;
+          directory.append(link);
         });
-        document.querySelectorAll("[data-project]").forEach((button) => {
-          button.addEventListener("click", () => {
-            const key = button.dataset.project;
-            projectInspected = true;
-            document.querySelectorAll("[data-project]").forEach((project) => project.setAttribute("aria-pressed", String(project === button)));
-            document.querySelectorAll("[data-stop]").forEach((stop) => stop.setAttribute("aria-pressed", "false"));
-            setDetail(projects[key], key);
-            updateMissions();
+
+        let renderer, scene, camera, avatar, active = false, inView = false;
+        let frameId = 0, previousTime = 0, nearby = null;
+        const held = new Set();
+        const spin = [];
+        const start = { x:0, z:27 };
+        const movementKeys = new Set(["w","a","s","d","arrowup","arrowleft","arrowdown","arrowright"]);
+
+        function setInfo(stop) {
+          infoKicker.textContent = stop.kind === "wood" ? "WOODEN PROJECT PAVILION" :
+            stop.kind === "stone" ? "STONE ARCHIVE" : "HOLOGRAPHIC TERMINAL";
+          infoTitle.textContent = stop.title;
+          infoCopy.textContent = stop.copy;
+          infoLinks.replaceChildren();
+          stop.links.forEach(([label, href]) => {
+            const link = document.createElement("a");
+            link.href = href;
+            link.textContent = label;
+            if (/^https?:/.test(href)) {
+              link.target = "_blank";
+              link.rel = "noopener";
+            }
+            infoLinks.append(link);
           });
+          infoPanel.classList.add("is-open");
+        }
+
+        function makeSignTexture(stop) {
+          const sign = document.createElement("canvas");
+          sign.width = 512; sign.height = 144;
+          const ctx = sign.getContext("2d");
+          const accent = "#" + stop.color.toString(16).padStart(6, "0");
+          ctx.fillStyle = "rgba(10, 17, 27, 0.92)";
+          ctx.fillRect(0, 0, sign.width, sign.height);
+          ctx.strokeStyle = accent; ctx.lineWidth = 4;
+          ctx.strokeRect(3, 3, sign.width - 6, sign.height - 6);
+          ctx.fillStyle = accent; ctx.font = "600 42px Arial";
+          ctx.fillText(stop.title, 24, 64, 460);
+          ctx.fillStyle = "rgba(239,237,232,.78)"; ctx.font = "20px Arial";
+          ctx.fillText(stop.kind === "wood" ? "PROJECT PAVILION" : stop.kind === "stone" ? "PORTFOLIO ARCHIVE" : "STACK TERMINAL", 26, 105);
+          const texture = new THREE.CanvasTexture(sign);
+          texture.encoding = THREE.sRGBEncoding;
+          texture.minFilter = THREE.LinearFilter;
+          return texture;
+        }
+
+        function material(color, roughness, metalness, emissive) {
+          return new THREE.MeshStandardMaterial({
+            color, roughness: roughness == null ? .75 : roughness,
+            metalness: metalness == null ? .05 : metalness,
+            emissive: emissive || 0x000000
+          });
+        }
+
+        function addBox(parent, width, height, depth, color, x, y, z, opts) {
+          const mesh = new THREE.Mesh(new THREE.BoxGeometry(width,height,depth), material(color,opts&&opts.roughness,opts&&opts.metalness,opts&&opts.emissive));
+          mesh.position.set(x,y,z); parent.add(mesh); return mesh;
+        }
+
+        function addWalkway(x1,z1,x2,z2) {
+          const dx=x2-x1, dz=z2-z1, length=Math.hypot(dx,dz);
+          const path=new THREE.Mesh(new THREE.BoxGeometry(1.35,.08,length),material(0x36404a,.92));
+          path.position.set((x1+x2)/2,.015,(z1+z2)/2);
+          path.rotation.y=Math.atan2(dx,dz); scene.add(path);
+          const inset=new THREE.Mesh(new THREE.BoxGeometry(.1,.025,length*.93),material(0x69737b,.8));
+          inset.position.set((x1+x2)/2,.07,(z1+z2)/2); inset.rotation.y=path.rotation.y; scene.add(inset);
+        }
+
+        function addStructure(stop) {
+          const group=new THREE.Group();
+          const accent=material(stop.color,.36,.28,stop.kind==="holo"?stop.color:0x000000);
+          const baseColor=stop.kind==="wood"?0x68482f:stop.kind==="stone"?0x5c6572:0x293b48;
+          const base=new THREE.Mesh(new THREE.CylinderGeometry(2.05,2.35,.42,8),material(baseColor,.9));
+          base.position.y=.16; group.add(base);
+          const ring=new THREE.Mesh(new THREE.TorusGeometry(1.73,.045,8,48),accent);
+          ring.rotation.x=Math.PI/2; ring.position.y=.4; group.add(ring); spin.push(ring);
+
+          if(stop.kind==="wood"){
+            const wood=material(0x8a5c34,.9);
+            [-.92,.92].forEach((x)=>[-.82,.82].forEach((z)=>{
+              const post=new THREE.Mesh(new THREE.BoxGeometry(.18,2.1,.18),wood);
+              post.position.set(x,1.25,z); group.add(post);
+            }));
+            const roof=new THREE.Mesh(new THREE.ConeGeometry(1.48,.92,4),material(0x4e3829,.95));
+            roof.rotation.y=Math.PI/4; roof.position.y=2.78; group.add(roof);
+            addBox(group,1.65,.14,1.65,0x5e432d,0,2.18,0);
+          } else if(stop.kind==="stone"){
+            const wall=material(0x596473,.88);
+            addBox(group,1.75,1.55,1.35,0x596473,0,.85,0);
+            addBox(group,1.95,.32,1.55,0x77808a,0,.95,0);
+            const roof=new THREE.Mesh(new THREE.ConeGeometry(1.55,.8,4),material(0x343b47,.9));
+            roof.rotation.y=Math.PI/4; roof.position.y=2.27; group.add(roof);
+            addBox(group,.48,.72,.08,0x171e29,0,.42,.72);
+          } else {
+            const pillar=new THREE.Mesh(new THREE.CylinderGeometry(.23,.42,1.8,8),material(0x304853,.55,.28));
+            pillar.position.y=1.08; group.add(pillar);
+            const screen=new THREE.Mesh(new THREE.BoxGeometry(1.55,1.05,.12),material(0x122d3a,.32,.45,stop.color));
+            screen.position.set(0,2.05,0); group.add(screen);
+            const beam=new THREE.Mesh(new THREE.CylinderGeometry(.02,.5,1.2,16,1,true),new THREE.MeshBasicMaterial({color:stop.color,transparent:true,opacity:.13,side:THREE.DoubleSide,depthWrite:false}));
+            beam.position.y=1.25; group.add(beam);
+          }
+          const board=new THREE.Mesh(new THREE.PlaneGeometry(3.15,.88),new THREE.MeshBasicMaterial({map:makeSignTexture(stop),transparent:true,side:THREE.DoubleSide,depthWrite:false}));
+          board.position.y=3.62;
+          board.rotation.y=Math.atan2(-stop.x,-stop.z);
+          group.add(board);
+          group.position.set(stop.x,0,stop.z);
+          scene.add(group);
+          stop.mesh=group;
+        }
+
+        function addTree(x,z,scale) {
+          const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.16,.24,1.1,6),material(0x5c4635,.95));
+          trunk.position.set(x,.55*scale,z); trunk.scale.setScalar(scale); scene.add(trunk);
+          const crown=new THREE.Mesh(new THREE.ConeGeometry(1.0,2.7,6),material(0x324c48,.95));
+          crown.position.set(x,2.2*scale,z); crown.scale.setScalar(scale); scene.add(crown);
+          const crown2=new THREE.Mesh(new THREE.ConeGeometry(.7,1.9,6),material(0x415f55,.95));
+          crown2.position.set(x,3.1*scale,z); crown2.scale.setScalar(scale); scene.add(crown2);
+        }
+
+        function createAvatar() {
+          const player=new THREE.Group();
+          const suit=material(0xdad7e8,.62,.12), dark=material(0x343c52,.72), visor=material(0x4fd4ff,.22,.38,0x0a4b60);
+          const body=new THREE.Mesh(new THREE.CylinderGeometry(.42,.38,.78,8),suit);
+          body.position.y=.82; player.add(body);
+          const head=new THREE.Mesh(new THREE.SphereGeometry(.34,12,10),material(0xe6e3ed,.5));
+          head.position.y=1.58; player.add(head);
+          const face=new THREE.Mesh(new THREE.BoxGeometry(.42,.15,.06),visor);
+          face.position.set(0,1.58,.29); player.add(face);
+          [-.23,.23].forEach((x)=>{
+            const leg=new THREE.Mesh(new THREE.CylinderGeometry(.13,.15,.45,7),dark);
+            leg.position.set(x,.28,0); player.add(leg);
+          });
+          const pack=new THREE.Mesh(new THREE.BoxGeometry(.48,.5,.2),material(0x6860a3,.7));
+          pack.position.set(0,.87,-.31); player.add(pack);
+          const marker=new THREE.Mesh(new THREE.TorusGeometry(.68,.045,8,32),material(0x4fd4ff,.4,.25,0x126080));
+          marker.rotation.x=Math.PI/2; marker.position.y=.07; player.add(marker);
+          scene.add(player);
+          return player;
+        }
+
+        function buildWorld() {
+          scene=new THREE.Scene();
+          scene.background=new THREE.Color(0x101720);
+          scene.fog=new THREE.Fog(0x101720,34,78);
+          camera=new THREE.PerspectiveCamera(48,1,.1,120);
+          scene.add(new THREE.HemisphereLight(0xb5d7ed,0x18231e,1.25));
+          const sun=new THREE.DirectionalLight(0xffe8ca,2.2);
+          sun.position.set(-18,32,20); scene.add(sun);
+          const glow=new THREE.PointLight(0x8f84ff,1.4,36);
+          glow.position.set(0,9,0); scene.add(glow);
+
+          const ground=new THREE.Mesh(new THREE.CircleGeometry(31,64),material(0x1a2826,.98));
+          ground.rotation.x=-Math.PI/2; ground.position.y=-.24; scene.add(ground);
+          const rim=new THREE.Mesh(new THREE.RingGeometry(30.4,30.8,64),new THREE.MeshBasicMaterial({color:0x4fd4ff,transparent:true,opacity:.36,side:THREE.DoubleSide}));
+          rim.rotation.x=-Math.PI/2; rim.position.y=-.17; scene.add(rim);
+          const grid=new THREE.GridHelper(58,29,0x52636a,0x35454b);
+          grid.position.y=-.17;
+          grid.material.transparent=true; grid.material.opacity=.2; scene.add(grid);
+
+          const hub=new THREE.Mesh(new THREE.CylinderGeometry(4.3,4.8,.35,8),material(0x353543,.9));
+          hub.position.y=-.02; scene.add(hub);
+          const hubRing=new THREE.Mesh(new THREE.TorusGeometry(3.75,.055,8,64),material(0x8f84ff,.4,.22,0x383064));
+          hubRing.rotation.x=Math.PI/2; hubRing.position.y=.2; scene.add(hubRing); spin.push(hubRing);
+          stops.forEach((stop)=>addWalkway(0,0,stop.x,stop.z));
+          stops.forEach(addStructure);
+
+          [[-27,-22,1.1],[-25,-3,.8],[-27,22,1],[-20,27,.75],[-6,-27,.9],[7,-27,1],[26,-23,.9],[27,1,.75],[27,24,1],[19,27,.8],[-24,12,.75],[24,10,.75]].forEach(([x,z,s])=>addTree(x,z,s));
+          const starGeo=new THREE.BufferGeometry(), starPositions=[];
+          for(let i=0;i<100;i++){
+            const a=Math.random()*Math.PI*2, r=18+Math.random()*30;
+            starPositions.push(Math.cos(a)*r,3+Math.random()*13,Math.sin(a)*r);
+          }
+          starGeo.setAttribute("position",new THREE.Float32BufferAttribute(starPositions,3));
+          scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0x8c9bb0,size:.08,transparent:true,opacity:.65})));
+          avatar=createAvatar();
+          avatar.position.set(start.x,0,start.z);
+          camera.position.set(start.x+7,11,start.z+14);
+          camera.lookAt(start.x,0,start.z-1);
+        }
+
+        function resizeWorld() {
+          if(!renderer||!camera) return;
+          const rect=shell.getBoundingClientRect();
+          if(rect.width<1||rect.height<1) return;
+          renderer.setSize(rect.width,rect.height,false);
+          camera.aspect=rect.width/rect.height;
+          camera.updateProjectionMatrix();
+        }
+
+        function initWorld() {
+          if(renderer) return true;
+          try {
+            if(!window.THREE) throw new Error("Three.js did not load");
+            renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:"low-power"});
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+            renderer.outputEncoding=THREE.sRGBEncoding;
+            buildWorld(); resizeWorld();
+            if(window.ResizeObserver) new ResizeObserver(resizeWorld).observe(shell);
+            return true;
+          } catch(error) {
+            help.textContent="This browser could not start the 3D world. Use the direct-access links below to explore every section.";
+            document.getElementById("world-enter").disabled=true;
+            return false;
+          }
+        }
+
+        function nearestStop() {
+          let result=null, closest=3.75;
+          stops.forEach((stop)=>{
+            const distance=Math.hypot(avatar.position.x-stop.x,avatar.position.z-stop.z);
+            if(distance<closest){closest=distance;result=stop;}
+          });
+          return result;
+        }
+
+        function useNearby() {
+          const stop=nearby||nearestStop();
+          if(stop) setInfo(stop);
+        }
+
+        function updateWorld(time) {
+          if(!active||!inView||document.hidden){frameId=0;return;}
+          const delta=previousTime?Math.min((time-previousTime)/1000,.045):0;
+          previousTime=time;
+          if(active){
+            let x=(held.has("d")||held.has("arrowright")?1:0)-(held.has("a")||held.has("arrowleft")?1:0);
+            let z=(held.has("s")||held.has("arrowdown")?1:0)-(held.has("w")||held.has("arrowup")?1:0);
+            const length=Math.hypot(x,z)||1;
+            x=x/length*7*delta; z=z/length*7*delta;
+            const nextX=Math.max(-27,Math.min(27,avatar.position.x+x));
+            const nextZ=Math.max(-27,Math.min(27,avatar.position.z+z));
+            const blocked=stops.some((stop)=>Math.hypot(nextX-stop.x,nextZ-stop.z)<2.15);
+            if(!blocked){avatar.position.x=nextX;avatar.position.z=nextZ;}
+            if(x||z) avatar.rotation.y=Math.atan2(x,z);
+            const target=new THREE.Vector3(avatar.position.x+6.5,10.5,avatar.position.z+13);
+            camera.position.lerp(target,.09);
+            camera.lookAt(avatar.position.x,.8,avatar.position.z-1.3);
+            nearby=nearestStop();
+            useButton.disabled=!nearby;
+            prompt.textContent=nearby?"Press E or Inspect to open "+nearby.title:"";
+            locationLabel.textContent=nearby?nearby.title.toUpperCase():"OPEN TERRAIN";
+            spin.forEach((ring,index)=>{ring.rotation.z+=(index%2?-.009:.009);});
+            renderer.render(scene,camera);
+          }
+          frameId=requestAnimationFrame(updateWorld);
+        }
+
+        function startWorld() {
+          if(!initWorld()) return;
+          active=true; previousTime=0;
+          intro.hidden=true;
+          document.getElementById("world-controls").classList.add("is-active");
+          help.textContent="Walk freely between the displays. Get close to a building or terminal, then press E or Inspect.";
+          shell.focus({preventScroll:true});
+          if(!frameId) frameId=requestAnimationFrame(updateWorld);
+        }
+
+        function stopWorld() {
+          active=false; held.clear(); nearby=null; useButton.disabled=true;
+          if(frameId){cancelAnimationFrame(frameId);frameId=0;}
+          infoPanel.classList.remove("is-open");
+          prompt.textContent="";
+          document.getElementById("world-controls").classList.remove("is-active");
+          document.getElementById("world-enter").textContent="Resume exploring";
+          intro.hidden=false;
+        }
+
+        document.getElementById("world-enter").addEventListener("click",startWorld);
+        document.getElementById("world-exit").addEventListener("click",stopWorld);
+        useButton.addEventListener("click",useNearby);
+        document.addEventListener("keydown",(event)=>{
+          if(!active) return;
+          const key=event.key.toLowerCase();
+          if(movementKeys.has(key)){event.preventDefault();held.add(key);}
+          if(key==="e"&&!event.repeat){event.preventDefault();useNearby();}
+          if(key==="escape"){infoPanel.classList.remove("is-open");}
+        });
+        document.addEventListener("keyup",(event)=>held.delete(event.key.toLowerCase()));
+        document.querySelectorAll(".world-pad button[data-dir]").forEach((button)=>{
+          const dir=button.dataset.dir;
+          const keysByDir={up:["w","arrowup"],down:["s","arrowdown"],left:["a","arrowleft"],right:["d","arrowright"]};
+          const down=(event)=>{event.preventDefault();keysByDir[dir].forEach((key)=>held.add(key));button.setPointerCapture?.(event.pointerId);};
+          const up=()=>keysByDir[dir].forEach((key)=>held.delete(key));
+          button.addEventListener("pointerdown",down);
+          button.addEventListener("pointerup",up);
+          button.addEventListener("pointercancel",up);
+          button.addEventListener("lostpointercapture",up);
+        });
+        shell.addEventListener("pointerdown",(event)=>{
+          if(event.target.closest("button,a")) return;
+          if(active&&event.pointerType!=="touch") shell.focus({preventScroll:true});
+        });
+        shell.tabIndex=0;
+        if("IntersectionObserver" in window){
+          new IntersectionObserver((entries)=>{
+            inView=entries[0].isIntersecting;
+            if(inView&&active&&!frameId) frameId=requestAnimationFrame(updateWorld);
+            else if(!inView&&frameId){cancelAnimationFrame(frameId);frameId=0;}
+          },{threshold:.05}).observe(shell);
+        } else inView=true;
+        document.addEventListener("visibilitychange",()=>{
+          if(document.hidden&&frameId){cancelAnimationFrame(frameId);frameId=0;}
+          else if(!document.hidden&&active&&inView&&!frameId) frameId=requestAnimationFrame(updateWorld);
         });
       })();
     </script>
